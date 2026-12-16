@@ -76,4 +76,24 @@ themeBtn.addEventListener("click", () => {
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
 
+// Project cards: stack in independent columns (1st, 4th, 7th in column 1, and so on)
+const pgrid = document.querySelector(".pgrid");
+const pcards = [...pgrid.querySelectorAll(".pcard")];
+function layoutCards() {
+  const n = window.innerWidth > 1050 ? 3 : window.innerWidth > 640 ? 2 : 1;
+  if (pgrid.dataset.n === String(n)) return;
+  pgrid.dataset.n = n;
+  pgrid.classList.add("cols");
+  pgrid.textContent = "";
+  const cols = Array.from({ length: n }, () => {
+    const d = document.createElement("div");
+    d.className = "pcol";
+    pgrid.appendChild(d);
+    return d;
+  });
+  pcards.forEach((card, i) => cols[i % n].appendChild(card));
+}
+layoutCards();
+window.addEventListener("resize", layoutCards);
+
 document.getElementById("year").textContent = new Date().getFullYear();
